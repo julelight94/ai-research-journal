@@ -1,0 +1,100 @@
+---
+layout: default
+title: 구독료 계산기 실습
+permalink: /tools/subscription-calculator/
+description: "JavaScript 입문용으로 만든 브라우저 내 구독료 계산기. 월간 합계와 12개월 예시 비용을 계산한다."
+---
+<section class="standard-page subscription-lab" aria-labelledby="lab-title">
+  <p class="eyebrow">JAVASCRIPT LAB 01</p>
+  <h1 id="lab-title">구독료 계산기</h1>
+  <p class="article-deck">세 가지 가상의 월 구독료를 입력하여 한 달과 12개월 합계를 계산합니다. 코드의 변수에 새로운 숫자를 넣는 것과 같습니다.</p>
+  <div class="lab-grid">
+    <fieldset class="lab-inputs" aria-describedby="lab-help">
+      <legend>입력할 월 구독료 <span>단위: 원</span></legend>
+      <p id="lab-help" class="lab-note">0부터 9,999,999까지의 정수를 쉼표 없이 입력하세요. 이용하지 않는 항목은 0을 입력합니다.</p>
+      <label for="video">영상 서비스 <small>video</small></label>
+      <div class="lab-field"><input id="video" type="text" inputmode="numeric" maxlength="7" autocomplete="off" value="12000"><span>원</span></div>
+      <label for="music">음악 서비스 <small>music</small></label>
+      <div class="lab-field"><input id="music" type="text" inputmode="numeric" maxlength="7" autocomplete="off" value="7900"><span>원</span></div>
+      <label for="cloud">클라우드 서비스 <small>cloud</small></label>
+      <div class="lab-field"><input id="cloud" type="text" inputmode="numeric" maxlength="7" autocomplete="off" value="4500"><span>원</span></div>
+      <p id="lab-error" class="lab-error" role="status" aria-live="polite"></p>
+      <div class="lab-actions"><button id="calculate" type="button" class="button primary">계산하기</button><button id="cancelCloud" type="button" class="button">클라우드를 0원으로</button><button id="reset" type="button" class="button">초기 예제</button></div>
+    </fieldset>
+    <div class="lab-results" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow">CALCULATE / RESULT</p>
+      <div class="lab-result"><span>월간 합계</span><output id="monthly" for="video music cloud">24,400원</output></div>
+      <div class="lab-result"><span>12개월 예시 합계</span><output id="yearly" for="video music cloud">292,800원</output></div>
+      <div class="lab-formula"><span>monthly = video + music + cloud</span><span>yearly = monthly * 12</span></div>
+      <p class="lab-note">같은 요금으로 12개월 유지된다는 가정입니다. 실제 할인·인상·세금·변동 결제는 포함되지 않습니다.</p>
+    </div>
+  </div>
+  <noscript><p class="notice">JavaScript 사용이 꺼져 있어 기본 예제 값만 표시됩니다. 브라우저 자바스크립트 설정을 확인하세요.</p></noscript>
+  <section class="lab-study"><h2>값을 바꾸어 보세요</h2><ol><li>영상 서비스와 음악 서비스를 각각 10,000원, 2,500원으로 바꾸고 클라우드를 0원으로 설정하면 월 얼마인지 생각해 보세요.</li><li>클라우드를 4,500원에서 0원으로 바꾸면 연간 비용은 얼마큼 줄어드는지 비교하세요.</li><li>잘못된 값(빈 값이나 음수)을 넣으면 결과 대신 오류가 표시되는지 확인하세요.</li></ol><p><a class="read-link" href="{{ '/columns/2026/12/30/javascript-monthly-subscription/' | relative_url }}">← 변수 개념과 연습문제 해설 보기</a></p></section>
+  <p class="lab-note">이 계산기는 입력값을 외부 서비스에 보내거나 기기에 저장하지 않습니다. 실습용 가상 숫자로 이용하세요.</p>
+</section>
+<style>
+.subscription-lab{max-width:920px}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}.lab-inputs,.lab-results{min-width:0;border:1px solid #d1d9d1;border-radius:9px;background:#f9fbf7;padding:23px}.lab-inputs legend{font-size:18px;font-weight:750;color:var(--green)}.lab-inputs legend span,.lab-inputs label small{font-size:12px;font-weight:500;color:var(--muted)}.lab-inputs label{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;margin:16px 0 6px}.lab-note{color:var(--muted);font-size:13px;line-height:1.5;margin:4px 0 12px}.lab-field{display:flex;align-items:center;gap:8px}.lab-field input{width:100%;min-width:0;border:1px solid #a9bbae;background:white;color:#17382b;padding:11px 13px;border-radius:5px;font:inherit}.lab-field input:focus-visible{outline:3px solid #a9c8b1;outline-offset:2px}.lab-field input[aria-invalid="true"]{border:2px solid #a32e25}.lab-field span{color:var(--muted);font-size:14px}.lab-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.lab-actions .button{font:inherit;font-size:13px;cursor:pointer;min-height:42px}.lab-error{color:#a32e25;font-size:13px;font-weight:650;min-height:20px;margin:9px 0 0}.lab-results{background:#214b3d;color:#f5f1df;display:flex;flex-direction:column;justify-content:center}.lab-results .eyebrow,.lab-results .lab-note{color:#c8d9cb}.lab-result{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid #678776}.lab-result span{font-size:15px;color:#d7e3d8}.lab-result output{font-size:clamp(24px,4vw,36px);font-weight:800;overflow-wrap:anywhere;color:#f1efb7}.lab-formula{display:grid;gap:5px;font:12px Consolas,monospace;color:#dce7da;margin:16px 0;overflow-wrap:anywhere}.lab-study h2{font-size:23px;line-height:1.4}.lab-study li{margin-bottom:8px}@media(max-width:720px){.lab-grid{grid-template-columns:1fr;gap:15px}.lab-inputs,.lab-results{padding:18px}.lab-result output{font-size:30px}}
+</style>
+<script>
+(function () {
+  "use strict";
+
+  function parseFee(raw) {
+    const clean = raw.trim();
+    if (!/^[0-9]{1,7}$/.test(clean)) return null;
+    const amount = Number(clean);
+    if (!Number.isSafeInteger(amount) || amount < 0 || amount > 9999999) return null;
+    return amount;
+  }
+
+  function calculateTotals(video, music, cloud) {
+    const monthly = video + music + cloud;
+    return { monthly: monthly, yearly: monthly * 12 };
+  }
+
+  const videoInput = document.getElementById("video");
+  const musicInput = document.getElementById("music");
+  const cloudInput = document.getElementById("cloud");
+  const fields = [videoInput, musicInput, cloudInput];
+  const monthlyOutput = document.getElementById("monthly");
+  const yearlyOutput = document.getElementById("yearly");
+  const errorOutput = document.getElementById("lab-error");
+
+  function formatWon(value) {
+    return new Intl.NumberFormat("ko-KR").format(value) + "원";
+  }
+
+  function render() {
+    const values = fields.map(function (field) {
+      const amount = parseFee(field.value);
+      field.setAttribute("aria-invalid", String(amount === null));
+      return amount;
+    });
+    if (values.some(function (v) { return v === null; })) {
+      monthlyOutput.textContent = "—";
+      yearlyOutput.textContent = "—";
+      errorOutput.textContent = "모든 항목에 0~9,999,999 사이의 정수를 입력하세요.";
+      return;
+    }
+    const totals = calculateTotals(values[0], values[1], values[2]);
+    monthlyOutput.textContent = formatWon(totals.monthly);
+    yearlyOutput.textContent = formatWon(totals.yearly);
+    errorOutput.textContent = "";
+  }
+
+  fields.forEach(function (field) { field.addEventListener("input", render); });
+  document.getElementById("calculate").addEventListener("click", render);
+  document.getElementById("cancelCloud").addEventListener("click", function () {
+    cloudInput.value = "0";
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    videoInput.value = "12000";
+    musicInput.value = "7900";
+    cloudInput.value = "4500";
+    render();
+  });
+  render();
+}());
+</script>
