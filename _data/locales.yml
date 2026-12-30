@@ -50,3 +50,81 @@ ja:
     game: ゲーム
     life: 暮らし
     newsletter: ニュースレター
+de:
+  name: Deutsch
+  site_name: KI-Forschungsjournal
+  og_locale: de_DE
+  skip: Zum Inhalt
+  home: Deutsche Ausgabe
+  about: Redaktionsgrundsätze
+  privacy: Datenschutz und Werbung
+  korean: Koreanisches Original
+  editorial: Unabhängige, evidenzbasierte Beiträge über KI-Forschung, Spiele und Entscheidungen im Alltag.
+  aided: Redaktion mit KI-Unterstützung. Konstruierte Dialoge sind keine echten Interviews.
+  title: KI verstehen. Den Alltag neu denken.
+  intro: Forschungsbefunde, Spieltipps und praktische Entscheidungen anhand von Belegen und eigenen Beispielen.
+  available: Veröffentlichte Übersetzungen
+  coverage: Hier finden Sie ausschließlich vollständig übersetzte Artikel. Weitere Übersetzungen folgen. Alle Beiträge finden Sie in der koreanischen Ausgabe oder mithilfe der Übersetzungsfunktion Ihres Browsers.
+  read: Artikel lesen
+  sources: Quellen und weiterführende Informationen
+  cite: Diesen Artikel zitieren
+  back: Alle übersetzten Artikel
+  translation: Deutsche Übersetzung des koreanischen Redaktionsartikels. Regionale Beispiele behalten ihren ursprünglichen Kontext.
+  author: Redaktion des KI-Forschungsjournals
+  labels:
+    ai: KI-Forschung
+    game: Spiele
+    life: Alltag
+    newsletter: Newsletter
+fr:
+  name: Français
+  site_name: Journal de recherche sur l’IA
+  og_locale: fr_FR
+  skip: Aller au contenu
+  home: Édition française
+  about: Principes éditoriaux
+  privacy: Confidentialité et publicité
+  korean: Original coréen
+  editorial: Des articles indépendants et documentés sur la recherche en IA, les jeux et les décisions du quotidien.
+  aided: Rédaction assistée par l’IA. Les dialogues reconstitués ne sont pas de véritables entretiens.
+  title: Comprendre l’IA. Repenser le quotidien.
+  intro: Résultats de recherche, guides de jeu et décisions pratiques expliqués par des sources et des exemples originaux.
+  available: Traductions publiées
+  coverage: Seuls les articles intégralement traduits figurent ici. D’autres traductions suivront. Pour tous les articles, consultez l’édition coréenne ou utilisez la fonction de traduction de votre navigateur.
+  read: Lire l’article
+  sources: Sources et lectures complémentaires
+  cite: Citer cet article
+  back: Tous les articles traduits
+  translation: Traduction française de l’article éditorial coréen. Les exemples régionaux conservent leur contexte d’origine.
+  author: Rédaction du Journal de recherche sur l’IA
+  labels:
+    ai: Recherche en IA
+    game: Jeux
+    life: Vie quotidienne
+    newsletter: Lettre d’information
+hi:
+  name: हिन्दी
+  site_name: एआई शोध पत्रिका
+  og_locale: hi_IN
+  skip: मुख्य सामग्री पर जाएँ
+  home: हिन्दी संस्करण
+  about: संपादकीय सिद्धांत
+  privacy: गोपनीयता और विज्ञापन
+  korean: मूल कोरियाई लेख
+  editorial: एआई शोध, गेम और रोज़मर्रा के फैसलों पर प्रमाण-आधारित स्वतंत्र लेख।
+  aided: एआई की सहायता से संपादन। रचे गए संवाद वास्तविक साक्षात्कार नहीं हैं।
+  title: एआई को समझें। रोज़मर्रा को नए नज़रिए से देखें।
+  intro: शोध के निष्कर्ष, गेम गाइड और व्यावहारिक फैसले प्रमाण और मौलिक उदाहरणों से समझें।
+  available: प्रकाशित अनुवाद
+  coverage: यहाँ केवल पूरी तरह अनूदित लेख हैं। और अनुवाद आगे आएँगे। सभी लेखों के लिए कोरियाई संस्करण देखें या अपने ब्राउज़र की अनुवाद सुविधा इस्तेमाल करें।
+  read: लेख पढ़ें
+  sources: स्रोत और आगे पढ़ने की सामग्री
+  cite: इस लेख का संदर्भ दें
+  back: सभी अनूदित लेख
+  translation: मूल कोरियाई संपादकीय लेख का हिन्दी अनुवाद। क्षेत्रीय उदाहरणों का मूल संदर्भ बरकरार है।
+  author: एआई शोध पत्रिका का संपादकीय दल
+  labels:
+    ai: एआई शोध
+    game: गेम
+    life: रोज़मर्रा का जीवन
+    newsletter: न्यूज़लेटर
