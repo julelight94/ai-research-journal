@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 565" role="img" aria-labelledby="title desc">
+<title id="title">7일 60분 복습 계획 예시</title><desc id="desc">1일 15분, 2일 10분, 3일 10분, 4일 휴식, 5일 10분, 6일 휴식, 7일 15분으로 총 60분</desc>
+<rect width="840" height="565" rx="24" fill="#f1f7f4"/><g font-family="Arial,'Noto Sans KR','Malgun Gothic',sans-serif" fill="#173c35">
+<text x="36" y="53" font-size="32" font-weight="700">7일 복습, 총 60분</text><text x="36" y="87" font-size="22" fill="#47635b">다시 읽기보다 먼저 떠올리기 · 예시 일정</text>
+<g fill="#d5e9df" stroke="#9cbfae" stroke-width="1.5">
+<rect x="36" y="116" width="184" height="140" rx="14"/><rect x="231" y="116" width="184" height="140" rx="14"/><rect x="426" y="116" width="184" height="140" rx="14"/><rect x="621" y="116" width="183" height="140" rx="14" fill="#f7f8f4" stroke="#c2d1c7"/>
+<rect x="36" y="270" width="249" height="140" rx="14"/><rect x="296" y="270" width="248" height="140" rx="14" fill="#f7f8f4" stroke="#c2d1c7"/><rect x="555" y="270" width="249" height="140" rx="14" fill="#235e50" stroke="#235e50"/>
+</g>
+<g font-size="19" font-weight="700" fill="#47635b"><text x="53" y="149">1일차</text><text x="248" y="149">2일차</text><text x="443" y="149">3일차</text><text x="638" y="149">4일차</text><text x="53" y="304">5일차</text><text x="313" y="304">6일차</text><text x="572" y="304" fill="#d5e9df">7일차</text></g>
+<g font-size="34" font-weight="700"><text x="53" y="192">15분</text><text x="248" y="192">10분</text><text x="443" y="192">10분</text><text x="638" y="192" fill="#526f63">휴식</text><text x="53" y="347">10분</text><text x="313" y="347" fill="#526f63">휴식</text><text x="572" y="347" fill="white">15분</text></g>
+<g font-size="20"><text x="53" y="226">학습·첫 질문</text><text x="248" y="226">전체 회상</text><text x="443" y="226">오답부터</text><text x="638" y="226" fill="#526f63">0분</text><text x="53" y="382">순서 섞기·적용</text><text x="313" y="382" fill="#526f63">0분</text><text x="572" y="382" fill="white">시험·오답 확인</text></g>
+<g><rect x="36" y="431" width="768" height="99" rx="15" fill="#ffffff" stroke="#c2d1c7"/><text x="54" y="464" font-size="20" font-weight="700">매번 같은 순서로 반복</text><text x="54" y="499" font-size="23" font-weight="700" fill="#235e50">① 책 덮기  →  ② 답하기  →  ③ 확인·수정</text></g>
+<text x="36" y="552" font-size="15" fill="#536b62">편집부 제작 · 연구 아이디어를 응용한 예시, 검증된 최적 일정 아님</text>
+</g></svg>
