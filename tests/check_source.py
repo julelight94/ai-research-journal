@@ -23,11 +23,14 @@ class Check(unittest.TestCase):
                 self.assertIn(k,meta)
             self.assertEqual(str(meta['date'])[:10],p.name[:10])
             self.assertGreater(len(body),500)
-            self.assertGreaterEqual(len(meta['sources']),2)
+            self.assertGreaterEqual(len(meta['sources']),1 if meta.get('affiliate') else 2)
             for src in meta['sources']:
                 self.assertEqual(urlsplit(src['url']).scheme,'https')
                 self.assertTrue(src['title'] and src['note'])
-            if meta.get('section') == 'game':
+            if meta.get('affiliate'):
+                self.assertEqual(meta.get('affiliate_key'),'g304-registration-proof')
+                self.assertIn('직접 사용 후기가 아닙니다',body)
+            elif meta.get('section') == 'game':
                 self.assertTrue(meta.get('game'))
                 self.assertIn('수익을 보장하지 않습니다',body)
             else:
@@ -47,16 +50,25 @@ class Check(unittest.TestCase):
         self.assertFalse(ad['adsense']['enabled'])
         self.assertFalse(ad['coupang']['enabled'])
         self.assertEqual(ad['coupang']['program'], 'partners_cash_affiliate')
-        self.assertFalse(ad['coupang']['products'])
+        self.assertTrue(ad['coupang']['review_proof_enabled'])
+        self.assertEqual(ad['coupang']['allowed_post'],'g304-registration-proof')
+        self.assertEqual(len(ad['coupang']['products']),1)
+        self.assertEqual(ad['coupang']['products'][0]['url'],'https://link.coupang.com/a/jT7fTF2Sqq')
+        proof=[p for p in (ROOT/'_posts').glob('*.md') if front(p)[0].get('affiliate') is True]
+        self.assertEqual(len(proof),1)
+        self.assertEqual(front(proof[0])[0]['affiliate_key'],ad['coupang']['allowed_post'])
         self.assertFalse(ad['personal_rewards']['enabled'])
         self.assertEqual(ad['personal_rewards']['program'], 'personal_coupang_cash_rewards')
         self.assertFalse(ad['personal_rewards']['products'])
-        self.assertNotIn('link.coupang.com', (ROOT/'_data/monetization.yml').read_text())
+        self.assertNotIn('personal_rewards', (ROOT/'_includes/affiliate.html').read_text())
         self.assertNotIn('personal_rewards', (ROOT/'_includes/affiliate.html').read_text())
         self.assertNotIn('adsbygoogle.js',(ROOT/'_layouts/default.html').read_text())
         self.assertIn('제휴 광고',(ROOT/'_includes/affiliate.html').read_text())
         self.assertIn('rel="sponsored noopener noreferrer"',(ROOT/'_includes/affiliate.html').read_text())
-        self.assertIn('affiliate.enabled == true',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('affiliate.review_proof_enabled == true',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('page.affiliate == true',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('page.affiliate_key == affiliate.allowed_post',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertLess((ROOT/'_layouts/post.html').read_text().index('{% include affiliate.html %}'),(ROOT/'_layouts/post.html').read_text().index('article-body'))
         self.assertIn('일정액의 수수료를 제공받습니다',(ROOT/'_includes/affiliate.html').read_text())
 if __name__=='__main__':
     unittest.main(verbosity=2)

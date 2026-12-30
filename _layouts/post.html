@@ -6,6 +6,7 @@ layout: default
   <header class="article-head">
     <p class="eyebrow"><span class="pill">{{ page.category | default: "연구 해설" }}</span>{% if page.game %}<span class="pill">{{ page.game | escape }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
     <h1>{{ page.title }}</h1>
+    {% include affiliate.html %}
     <p class="article-deck">{{ page.description }}</p>
     <p class="byline">{{ page.author }} · AI-assisted editorial</p>
     {% if page.tags %}<ul class="tags" aria-label="태그">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
@@ -14,7 +15,6 @@ layout: default
   {% if page.sources and page.sources.size > 0 %}
   <section class="sources" aria-labelledby="source-heading"><h2 id="source-heading">근거 및 더 읽을 자료</h2><ol>{% for source in page.sources %}<li><a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>{% endfor %}</ol></section>
   {% endif %}
-  {% include affiliate.html %}
   <div class="article-end"><a href="{{ '/archive/' | relative_url }}">← 모든 칼럼 보기</a></div>
 </article>
 <script type="application/ld+json">

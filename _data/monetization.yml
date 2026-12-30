@@ -8,9 +8,15 @@ adsense:
 coupang:
   enabled: false
   program: "partners_cash_affiliate"
-  products: []
-  # Add only verified account-generated Coupang Partners advertising links
-  # after site registration/eligibility is confirmed. Do not click them for testing.
+  # One designated registration proof post only; broad advertising remains disabled.
+  review_proof_enabled: true
+  allowed_post: "g304-registration-proof"
+  products:
+    - name: "로지텍 G304 LIGHTSPEED 무선 게이밍 마우스"
+      description: "제품 상세 정보, 옵션과 가격은 판매 페이지에서 확인하세요."
+      url: "https://link.coupang.com/a/jT7fTF2Sqq"
+  # Provided by operator for the designated approval proof. Never click for testing.
+  # Keep broader placement disabled until site approval and host eligibility confirmed.
 personal_rewards:
   enabled: false
   program: "personal_coupang_cash_rewards"
