@@ -1,10 +1,29 @@
 {% assign affiliate = site.data.monetization.coupang %}
+{% assign show_proof = false %}
+{% assign show_home = false %}
 {% if page.affiliate == true and page.affiliate_key == affiliate.allowed_post and affiliate.review_proof_enabled == true and affiliate.products and affiliate.products.size > 0 %}
-<aside class="sponsor sponsor-proof" aria-label="제휴 광고">
+  {% assign show_proof = true %}
+{% endif %}
+{% if include.placement == 'home' and page.url == '/' and affiliate.homepage_banner_enabled == true and affiliate.banner_enabled == true %}
+  {% assign show_home = true %}
+{% endif %}
+{% if show_proof == true or show_home == true %}
+<aside class="sponsor sponsor-proof {% if show_home %}sponsor-home{% endif %}" aria-label="쿠팡 파트너스 제휴 광고">
   <p class="disclosure"><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
-  <p class="ad-label">제휴 광고 · 상품 안내</p>
-  {% for product in affiliate.products %}{% assign prefix = product.url | slice: 0, 8 %}{% if prefix == 'https://' %}
-  <div class="product"><div><strong>{{ product.name | escape }}</strong><p>{{ product.description | escape }}</p></div><a class="button" href="{{ product.url | escape }}" rel="sponsored noopener noreferrer" target="_blank">쿠팡에서 상품 보기 ↗</a></div>
-  {% endif %}{% endfor %}
+  <p class="ad-label">제휴 광고 · 쿠팡 파트너스</p>
+  <div class="sponsor-content">
+  {% if affiliate.banner_enabled == true and affiliate.banner_url == 'https://coupa.ng/cslbf3' %}
+    <iframe src="https://coupa.ng/cslbf3" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 공식 상품 배너"></iframe>
+  {% endif %}
+  {% if show_proof == true %}
+    <div class="sponsor-products">
+    {% for product in affiliate.products %}{% assign prefix = product.url | slice: 0, 8 %}{% if prefix == 'https://' %}
+      <div class="product"><div><strong>{{ product.name | escape }}</strong><p>{{ product.description | escape }}</p></div><a class="button" href="{{ product.url | escape }}" rel="sponsored noopener noreferrer" target="_blank">쿠팡에서 상품 보기 ↗</a></div>
+    {% endif %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="sponsor-note">외부 제휴 배너입니다. 상품 정보와 구매 조건은 해당 판매 페이지에서 확인할 수 있습니다.</p>
+  {% endif %}
+  </div>
 </aside>
 {% endif %}

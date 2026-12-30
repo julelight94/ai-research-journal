@@ -18,6 +18,7 @@ description: "AI 논문과 연구자의 공개 발언을 읽고, 실무에서 �
   <div class="card-grid">{% for post in older %}<article class="card"><a href="{{ post.url | relative_url }}"><p class="eyebrow"><span class="pill">{{ post.category }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time></p><h3>{{ post.title }}</h3><p>{{ post.description }}</p><span class="read-link">읽기 →</span></a></article>{% endfor %}</div>
   {% endif %}
 </section>
+{% include affiliate.html placement="home" %}
 <section class="game-section" aria-labelledby="game-heading">
   <div class="section-head"><div><p class="eyebrow">GAME INTELLIGENCE</p><h2 id="game-heading">게임 동향</h2></div><a href="{{ '/games/' | relative_url }}">게임 정보 모두 보기 ↗</a></div>
   <div class="game-intro"><div class="game-mark" aria-hidden="true">✧</div><div><strong>WoW Classic Forever</strong><p>공식 자료와 해외 커뮤니티의 공개 정보를 교차 확인한 가이드, 시스템 분석 및 최신 동향.</p></div></div>

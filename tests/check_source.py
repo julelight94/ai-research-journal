@@ -52,6 +52,9 @@ class Check(unittest.TestCase):
         self.assertEqual(ad['coupang']['program'], 'partners_cash_affiliate')
         self.assertTrue(ad['coupang']['review_proof_enabled'])
         self.assertEqual(ad['coupang']['allowed_post'],'g304-registration-proof')
+        self.assertTrue(ad['coupang']['banner_enabled'])
+        self.assertTrue(ad['coupang']['homepage_banner_enabled'])
+        self.assertEqual(ad['coupang']['banner_url'],'https://coupa.ng/cslbf3')
         self.assertEqual(len(ad['coupang']['products']),1)
         self.assertEqual(ad['coupang']['products'][0]['url'],'https://link.coupang.com/a/jT7fTF2Sqq')
         proof=[p for p in (ROOT/'_posts').glob('*.md') if front(p)[0].get('affiliate') is True]
@@ -70,5 +73,11 @@ class Check(unittest.TestCase):
         self.assertIn('page.affiliate_key == affiliate.allowed_post',(ROOT/'_includes/affiliate.html').read_text())
         self.assertLess((ROOT/'_layouts/post.html').read_text().index('{% include affiliate.html %}'),(ROOT/'_layouts/post.html').read_text().index('article-body'))
         self.assertIn('일정액의 수수료를 제공받습니다',(ROOT/'_includes/affiliate.html').read_text())
+        template=(ROOT/'_includes/affiliate.html').read_text()
+        self.assertEqual(template.count('<iframe '),1)
+        self.assertIn('src="https://coupa.ng/cslbf3" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"',template)
+        self.assertLess(template.index('일정액의 수수료를 제공받습니다'),template.index('<iframe '))
+        self.assertIn('include.placement == \'home\' and page.url == \'/\'',template)
+        self.assertEqual((ROOT/'index.html').read_text().count('{% include affiliate.html placement="home" %}'),1)
 if __name__=='__main__':
     unittest.main(verbosity=2)

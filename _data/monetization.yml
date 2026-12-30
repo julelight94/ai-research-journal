@@ -11,6 +11,9 @@ coupang:
   # One designated registration proof post only; broad advertising remains disabled.
   review_proof_enabled: true
   allowed_post: "g304-registration-proof"
+  banner_enabled: true
+  homepage_banner_enabled: true
+  banner_url: "https://coupa.ng/cslbf3"
   products:
     - name: "로지텍 G304 LIGHTSPEED 무선 게이밍 마우스"
       description: "제품 상세 정보, 옵션과 가격은 판매 페이지에서 확인하세요."
