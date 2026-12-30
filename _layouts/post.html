@@ -11,6 +11,7 @@ layout: default
     <p class="byline">{{ page.author }} · AI-assisted editorial</p>
     {% if page.tags %}<ul class="tags" aria-label="태그">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
   </header>
+  {% if page.image and page.image_alt %}<figure class="article-figure"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1200" height="675" decoding="async">{% if page.image_caption %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="article-body">{{ content }}</div>
   {% if page.sources and page.sources.size > 0 %}
   <section class="sources" aria-labelledby="source-heading"><h2 id="source-heading">근거 및 더 읽을 자료</h2><ol>{% for source in page.sources %}<li><a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>{% endfor %}</ol></section>

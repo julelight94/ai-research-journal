@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">근거 검색과 답변 정확도</title><desc id="desc">Near 70% full evidence access across evaluated systems. Conditional answer accuracy among complete evidence cases 40.7%. Different denominators.</desc>
+<defs><pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b6c7ad" stroke-opacity=".08"/></pattern></defs>
+<rect width="1200" height="675" rx="28" fill="#132f2b"/><rect width="1200" height="675" rx="28" fill="url(#grain)"/>
+<g font-family="system-ui, -apple-system, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<text x="68" y="70" fill="#a9c5b4" font-size="20" font-weight="700" letter-spacing="3">RESEARCH 01  /  BEYOND RECALL</text>
+<text x="68" y="128" fill="#f8f5e8" font-weight="750" font-size="41">찾았다고 이해한 것은 아니다.</text>
+<text x="68" y="169" fill="#b5cdc0" font-size="23">멀티모달 에이전트 기억 연구 · 두 지표는 분모가 다릅니다.</text>
+<rect x="68" y="216" width="1064" height="150" rx="14" fill="#25453c"/>
+<text x="98" y="255" font-size="26" font-weight="700" fill="#e3eada">완전한 근거 접근률</text>
+<text x="1100" y="255" text-anchor="end" fill="#b2d4a4" font-size="35" font-weight="800">70.0%</text>
+<rect x="98" y="275" width="1000" height="18" rx="9" fill="#496359"/><rect x="98" y="275" width="700" height="18" rx="9" fill="#b2d4a4"/>
+<text x="98" y="334" fill="#c1cebd" font-size="23">평가한 검색·기억 시스템에서 평균</text>
+<rect x="68" y="389" width="1064" height="150" rx="14" fill="#25453c"/>
+<text x="98" y="428" font-size="26" font-weight="700" fill="#e3eada">근거를 모두 찾은 사례의 답변 정확도</text>
+<text x="1100" y="428" text-anchor="end" fill="#e5ab6c" font-size="35" font-weight="800">40.7%</text>
+<rect x="98" y="448" width="1000" height="18" rx="9" fill="#496359"/><rect x="98" y="448" width="407" height="18" rx="9" fill="#e5ab6c"/>
+<text x="98" y="508" fill="#c1cebd" font-size="23">완전한 근거에 접근한 사례에서 평균</text>
+<text x="68" y="588" fill="#bdcbbb" font-size="21">출처: Wang 외, Beyond Recall (arXiv:2612.18117, 2026-12-11).</text>
+<text x="68" y="644" fill="#9eb6a8" font-size="19" letter-spacing="2">AI RESEARCH JOURNAL  /  독립 편집부</text></g></svg>

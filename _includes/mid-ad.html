@@ -1,0 +1,8 @@
+{% assign google = site.data.monetization.adsense %}
+{% assign mid = google.mid_article %}
+{% if page.mid_article_ads == true and google.enabled == true and mid.enabled == true and mid.approved == true and google.client != '' and mid.slot != '' %}
+<aside class="mid-ad" aria-label="광고">
+  <p class="ad-label">광고</p>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ google.client | escape }}" data-ad-slot="{{ mid.slot | escape }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</aside>
+{% endif %}

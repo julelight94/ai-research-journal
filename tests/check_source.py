@@ -48,6 +48,12 @@ class Check(unittest.TestCase):
     def test_ads_off(self):
         ad=yaml.safe_load((ROOT/'_data/monetization.yml').read_text())
         self.assertFalse(ad['adsense']['enabled'])
+        self.assertFalse(ad['adsense']['mid_article']['enabled'])
+        self.assertFalse(ad['adsense']['mid_article']['approved'])
+        self.assertEqual(ad['adsense']['mid_article']['slot'],'')
+        mid=(ROOT/'_includes/mid-ad.html').read_text()
+        self.assertIn('google.enabled == true and mid.enabled == true and mid.approved == true',mid)
+        self.assertNotIn('<script',mid)
         self.assertFalse(ad['coupang']['enabled'])
         self.assertEqual(ad['coupang']['program'], 'partners_cash_affiliate')
         self.assertTrue(ad['coupang']['review_proof_enabled'])

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">PoE2 첫 캐릭터의 성장 순서</title><desc id="desc">공략 기본 방향 확인, 병목 구별, 장비와 자원 확인, 자신만의 조합 시도. 편집부 입문 가이드 원본 도식.</desc>
+<defs><pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b6c7ad" stroke-opacity=".08"/></pattern></defs>
+<rect width="1200" height="675" rx="28" fill="#282d2a"/><rect width="1200" height="675" rx="28" fill="url(#grain)"/>
+<g font-family="system-ui, -apple-system, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<defs><marker id="parr" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4 0 8Z" fill="#e4ac74"/></marker></defs>
+<path d="M600 188L1070 586H130Z" stroke="#8b977e" stroke-opacity=".18" stroke-width="10" fill="none"/>
+<circle cx="590" cy="372" r="217" fill="none" stroke="#caa873" stroke-opacity=".15" stroke-width="2"/>
+<text x="68" y="70" fill="#a9c5b4" font-size="20" font-weight="700" letter-spacing="3">GAME GUIDE 03  /  PATH OF EXILE 2</text>
+<text x="68" y="128" fill="#f8f5e8" font-weight="750" font-size="41">첫 빌드는 복사보다 학습이다.</text>
+<text x="68" y="169" fill="#b5cdc0" font-size="23">1.0 출시 이후 신규 플레이어를 위한 네 단계</text>
+<rect x="68" y="252" width="240" height="145" rx="15" fill="#26473e" stroke="#55786a" stroke-width="1.5"/><circle cx="104" cy="292" r="21" fill="#e5ab6c"/><text x="104" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#16352e">01</text><text x="93" y="343" font-size="28" fill="#f4f0e4" font-weight="700">기본 방향</text><text x="93" y="373" font-size="20" fill="#bcd0c1">가이드·젬 역할</text>
+<rect x="343" y="252" width="240" height="145" rx="15" fill="#26473e" stroke="#55786a" stroke-width="1.5"/><circle cx="379" cy="292" r="21" fill="#e5ab6c"/><text x="379" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#16352e">02</text><text x="368" y="343" font-size="28" fill="#f4f0e4" font-weight="700">병목 진단</text><text x="368" y="373" font-size="20" fill="#bcd0c1">공격·방어·자원</text>
+<rect x="618" y="252" width="240" height="145" rx="15" fill="#26473e" stroke="#55786a" stroke-width="1.5"/><circle cx="654" cy="292" r="21" fill="#e5ab6c"/><text x="654" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#16352e">03</text><text x="643" y="343" font-size="28" fill="#f4f0e4" font-weight="700">장비 점검</text><text x="643" y="373" font-size="20" fill="#bcd0c1">실제 아이템·비용</text>
+<rect x="893" y="252" width="240" height="145" rx="15" fill="#26473e" stroke="#55786a" stroke-width="1.5"/><circle cx="929" cy="292" r="21" fill="#e5ab6c"/><text x="929" y="300" text-anchor="middle" font-size="22" font-weight="800" fill="#16352e">04</text><text x="918" y="343" font-size="28" fill="#f4f0e4" font-weight="700">자기 빌드</text><text x="918" y="373" font-size="20" fill="#bcd0c1">작은 조합 실험</text>
+<path d="M314 325H330M590 325H606M864 325H880" stroke="#e4ac74" stroke-width="3" marker-end="url(#parr)" fill="none"/>
+<rect x="68" y="448" width="1064" height="115" rx="12" fill="#373f35" stroke="#596753"/>
+<text x="98" y="495" fill="#f5eee2" font-size="31" font-weight="750">가이드는 정답지가 아니라 다음 선택을 위한 지도.</text>
+<text x="98" y="535" fill="#c4cdbb" font-size="23">패치 버전 · 초기 장비의 필요 조건 · 실제 막히는 구간을 비교합니다.</text>
+<text x="68" y="600" fill="#bfc5b6" font-size="20">편집부 제안 · 실제 게임 스크린샷 및 패치별 빌드 티어표가 아닙니다.</text>
+<text x="68" y="644" fill="#9eb6a8" font-size="19" letter-spacing="2">AI RESEARCH JOURNAL  /  독립 편집부</text></g></svg>

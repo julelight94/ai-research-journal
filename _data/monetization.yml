@@ -5,6 +5,11 @@ adsense:
   enabled: false
   client: "ca-pub-1768874845258649"
   slot: ""
+  mid_article:
+    enabled: false
+    approved: false
+    slot: ""
+    # Keep off until the approved site, hosting and privacy/consent setup are confirmed.
 coupang:
   enabled: false
   program: "partners_cash_affiliate"
