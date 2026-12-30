@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d"><title id="t">냉장고 전기료 비교 계산</title><desc id="d">가상 제품 A는 월 40kWh, 제품 B는 월 25kWh. 연 180kWh 절감, 가정한 단가 200원에 연 36,000원, 추가 구매비 120,000원 회수에 약 3.3년.</desc>
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#9eab9f" stroke-opacity=".12"/></pattern></defs>
+<rect width="1200" height="675" rx="24" fill="#e9e5d7"/><rect width="1200" height="675" rx="24" fill="url(#grid)"/>
+<g font-family="system-ui, -apple-system, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<text x="58" y="64" font-size="21" font-weight="750" letter-spacing="3" fill="#50665e">LIFE GUIDE  /  ENERGY COST</text>
+<text x="58" y="118" font-size="43" font-weight="800" fill="#193e35">효율등급 다음엔, 전기료를 계산하자.</text>
+<text x="58" y="163" font-size="25" fill="#566c62">같은 조건의 가상 제품 비교 · 현재 요금표가 아님</text>
+<rect x="58" y="205" width="505" height="184" rx="16" fill="#f8f6ec" stroke="#c9cbbd"/>
+<rect x="81" y="227" width="82" height="134" rx="7" fill="#b7bfaf" stroke="#778d80" stroke-width="3"/><path d="M82 273H162M145 243V258M145 285V304" stroke="#637c6f" stroke-width="4"/>
+<text x="190" y="252" font-size="26" font-weight="750" fill="#53675e">제품 A</text><text x="190" y="315" font-size="56" font-weight="850" fill="#203e36">40 kWh</text><text x="191" y="354" font-size="23" fill="#587065">월간 소비전력량</text>
+<rect x="637" y="205" width="505" height="184" rx="16" fill="#f8f6ec" stroke="#c9cbbd"/>
+<rect x="660" y="227" width="82" height="134" rx="7" fill="#b5d0ba" stroke="#5e8b73" stroke-width="3"/><path d="M661 273H741M724 243V258M724 285V304" stroke="#4b765f" stroke-width="4"/>
+<text x="769" y="252" font-size="26" font-weight="750" fill="#53675e">제품 B</text><text x="769" y="315" font-size="56" font-weight="850" fill="#226b55">25 kWh</text><text x="770" y="354" font-size="23" fill="#587065">월간 소비전력량</text>
+<path d="M579 296H621" stroke="#5f7b6b" stroke-width="3"/><path d="M613 288L621 296 613 304" stroke="#5f7b6b" stroke-width="3" fill="none"/>
+<rect x="58" y="426" width="1084" height="161" rx="16" fill="#244c40"/>
+<text x="86" y="469" font-size="25" font-weight="700" fill="#dce9db">연간 절약 전력</text><text x="86" y="526" font-size="43" font-weight="850" fill="#d9edb8">180 kWh</text><text x="86" y="555" font-size="19" fill="#b9cfc0">15 × 12개월</text>
+<path d="M409 449V564M772 449V564" stroke="#608573" stroke-width="2"/>
+<text x="437" y="469" font-size="25" font-weight="700" fill="#dce9db">예상 절약액</text><text x="437" y="526" font-size="43" font-weight="850" fill="#d9edb8">36,000원</text><text x="437" y="555" font-size="19" fill="#b9cfc0">단가 200원/kWh 가정</text>
+<text x="800" y="469" font-size="25" font-weight="700" fill="#dce9db">추가 구입비 회수</text><text x="800" y="526" font-size="43" font-weight="850" fill="#f4d5a1">약 3.3년</text><text x="800" y="555" font-size="19" fill="#b9cfc0">제품 가격 차이 12만원 가정</text>
+<text x="58" y="641" font-size="19" letter-spacing="1" fill="#50665e">AI 연구 노트 편집부  /  실제 제품·현행 단가가 아닌 예시</text>
+</g></svg>

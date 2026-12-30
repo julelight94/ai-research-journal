@@ -1,0 +1,20 @@
+---
+layout: default
+title: 일상·생활
+permalink: /life/
+description: "생활비 절약, 가전·IT, 집안일·살림, 여행·여가, 생활 속 AI의 검증 가능한 일상 정보."
+---
+<section class="standard-page archive life-archive">
+  <p class="eyebrow">EVERYDAY INTELLIGENCE</p>
+  <h1>일상·생활</h1>
+  <p class="article-deck">비용과 시간, 복잡한 선택을 조금 더 쉽게. 공공기관과 제조사의 원문을 확인해 직접 활용할 수 있는 생활 가이드를 정리합니다.</p>
+  {% assign life_posts = site.posts | where: "section", "life" %}
+  {% assign life_topics = "생활비 절약|가전·IT|집안일·살림|여행·여가|생활 속 AI" | split: "|" %}
+  <div class="life-topic-grid" aria-label="생활 정보 주제">{% for topic in life_topics %}
+    {% assign matches = life_posts | where: "life_topic", topic %}
+    <span class="life-topic"><strong>{{ topic }}</strong><small>{{ matches.size }}편</small></span>
+  {% endfor %}</div>
+  <h2 class="life-list-title">최신 생활 가이드 <small>{{ life_posts.size }}편</small></h2>
+  {% if life_posts.size == 0 %}<p class="notice">검증된 첫 생활 가이드를 준비하고 있습니다.</p>{% endif %}
+  {% for post in life_posts %}<article class="archive-row life-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time><div class="life-row-main">{% if post.image %}<img src="{{ post.image | relative_url }}" class="life-thumb" width="1200" height="675" alt="" loading="lazy" decoding="async">{% endif %}<div><p class="eyebrow">{{ post.life_topic | default: "일상·생활" }} · {{ post.category }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></div></div><a class="read-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }} 읽기">읽기 →</a></article>{% endfor %}
+</section>

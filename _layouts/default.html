@@ -28,12 +28,12 @@
   <header class="masthead">
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">a<span>i</span></span><span><strong>{{ site.title }}</strong><small>RESEARCH · SIGNAL · PERSPECTIVE</small></span></a>
-      <nav aria-label="주 메뉴"><a href="{{ '/' | relative_url }}">최신 칼럼</a><a href="{{ '/games/' | relative_url }}">게임 동향</a><a class="game-project-nav" href="https://zerotogoty.com" target="_blank" rel="noopener noreferrer">게임기획자 인생살기 ↗</a><a href="{{ '/archive/' | relative_url }}">아카이브</a><a href="{{ '/about/' | relative_url }}">편집원칙</a><a class="rss" href="{{ '/feed.xml' | relative_url }}">RSS ↗</a></nav>
+      <nav aria-label="주 메뉴"><a href="{{ '/' | relative_url }}">최신 칼럼</a><a href="{{ '/games/' | relative_url }}">게임 동향</a><a href="{{ '/life/' | relative_url }}"{% if page.url == '/life/' %} aria-current="page"{% endif %}>일상·생활</a><a class="game-project-nav" href="https://zerotogoty.com" target="_blank" rel="noopener noreferrer">게임기획자 인생살기 ↗</a><a href="{{ '/archive/' | relative_url }}">아카이브</a><a href="{{ '/about/' | relative_url }}">편집원칙</a><a class="rss" href="{{ '/feed.xml' | relative_url }}">RSS ↗</a></nav>
     </div>
   </header>
   <main id="main" class="wrap">{{ content }}</main>
   <footer>
-    <div class="wrap footer-grid"><div><strong>{{ site.title }}</strong><p>AI 연구와 게임 동향을 이해하고, 검증하고, 현실에 적용하는 독립 편집 노트.</p><p>AI의 도움으로 작성합니다. 실제 연구자의 대화나 개인적인 교신을 재현하지 않습니다.</p></div><nav aria-label="하단 메뉴"><a href="{{ '/about/' | relative_url }}">편집원칙</a><a href="{{ '/privacy/' | relative_url }}">개인정보·광고 정책</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></nav></div>
+    <div class="wrap footer-grid"><div><strong>{{ site.title }}</strong><p>AI 연구·게임 동향·일상생활을 이해하고 검증하며, 실생활에 적용하는 독립 편집 노트.</p><p>AI의 도움으로 작성합니다. 실제 연구자의 대화나 개인적인 교신을 재현하지 않습니다.</p></div><nav aria-label="하단 메뉴"><a href="{{ '/life/' | relative_url }}">일상·생활</a><a href="{{ '/about/' | relative_url }}">편집원칙</a><a href="{{ '/privacy/' | relative_url }}">개인정보·광고 정책</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></nav></div>
   </footer>
 </body>
 </html>

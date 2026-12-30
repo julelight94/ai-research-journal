@@ -4,7 +4,8 @@ title: 아카이브
 permalink: /archive/
 description: "AI 연구 노트의 모든 게시글을 시간순으로 읽어보세요."
 ---
-<section class="standard-page archive"><p class="eyebrow">ALL NOTES</p><h1>아카이브</h1><p class="article-deck">모든 글을 최신 날짜 순으로 살펴보세요. 총 {{ site.posts.size }}편의 칼럼이 있습니다.</p>
+<section class="standard-page archive"><p class="eyebrow">ALL NOTES</p><h1>아카이브</h1><p class="article-deck">AI 칼럼, 게임 동향, 일상·생활 전체 글을 최신 날짜 순으로 살펴보세요. 총 {{ site.posts.size }}편의 칼럼이 있습니다.</p>
+<div class="archive-sections"><a href="{{ '/games/' | relative_url }}">게임 동향 ↗</a><a href="{{ '/life/' | relative_url }}">일상·생활 ↗</a></div>
 {% if site.posts.size == 0 %}<p>게시된 글이 없습니다.</p>{% endif %}
-{% for post in site.posts %}<article class="archive-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><div><p class="eyebrow">{{ post.category }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></div><a class="read-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }} 읽기">읽기 →</a></article>{% endfor %}
+{% for post in site.posts %}<article class="archive-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><div><p class="eyebrow">{% if post.section == 'game' %}게임 · {% elsif post.section == 'life' %}일상·생활 · {% else %}AI · {% endif %}{{ post.category }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></div><a class="read-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }} 읽기">읽기 →</a></article>{% endfor %}
 </section>

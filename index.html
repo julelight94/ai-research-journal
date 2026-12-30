@@ -1,17 +1,17 @@
 ---
 layout: default
-description: "AI 논문과 연구자의 공개 발언을 읽고, 실무에서 검증할 질문을 정리하는 독립 칼럼."
+description: "AI 연구, 게임 동향, 생활비 절약과 일상·생활의 유용한 선택 기준을 검증하는 독립 편집 노트."
 ---
 <section class="hero">
   <p class="hero-label"><span class="status-dot"></span> INDEPENDENT AI JOURNAL</p>
   <h1>AI를 읽고<br> <em>현실을 다시 묻다.</em></h1>
-  <p class="hero-copy">논문의 새로운 발견부터 전문가의 공개 발언, 그리고 현장에서 부딪히는 문제까지. 숫자와 맥락을 한데 놓고 매일 한 걸음 더 깊게 생각합니다.</p>
+  <p class="hero-copy">논문의 새로운 발견부터 게임의 변화, 그리고 생활 속 비용과 선택까지. 숫자와 맥락을 한데 놓고 매일 한 걸음 더 깊게 생각합니다.</p>
   <div class="hero-links"><a class="button primary" href="#latest">최근 칼럼 읽기 ↓</a><a href="{{ '/about/' | relative_url }}">우리의 편집 원칙 ↗</a></div>
   <div class="hero-art" aria-hidden="true"><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="orbit orbit-3"></span><span class="planet"></span><span class="orbit-label">EVIDENCE / QUESTIONS / IMPLICATIONS</span></div>
 </section>
 <section id="latest" class="latest">
-  <div class="section-head"><div><p class="eyebrow">LATEST ISSUE</p><h2>최근 칼럼</h2></div><a href="{{ '/archive/' | relative_url }}">전체 보기 ↗</a></div>
-  {% assign ai_posts = site.posts | where_exp: "post", "post.section != 'game'" %}{% assign latest = ai_posts.first %}{% if latest %}
+  <div class="section-head"><div><p class="eyebrow">LATEST ISSUE</p><h2>AI 연구·칼럼</h2></div><a href="{{ '/archive/' | relative_url }}">전체 보기 ↗</a></div>
+  {% assign ai_posts = site.posts | where_exp: "post", "post.section != 'game'" | where_exp: "post", "post.section != 'life'" %}{% assign latest = ai_posts.first %}{% if latest %}
   <article class="lead"><a href="{{ latest.url | relative_url }}">{% if latest.image %}<div class="lead-picture"><img src="{{ latest.image | relative_url }}" alt="" width="1200" height="675" decoding="async"></div>{% else %}<div class="lead-art" aria-hidden="true"><div class="lead-grid"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div><span class="lead-art-label">THE RESEARCH NOTE</span><span class="lead-symbol">↗</span></div>{% endif %}<div class="lead-text"><p class="eyebrow"><span class="pill">{{ latest.category }}</span><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date:"%Y.%m.%d" }}</time></p><h3>{{ latest.title }}</h3><p>{{ latest.description }}</p><span class="read-link">본문 읽기 →</span></div></a></article>
   {% else %}<p class="notice">아직 게시된 글이 없습니다. 첫 번째 연구 칼럼을 준비하고 있습니다.</p>{% endif %}
   {% assign older = ai_posts | slice: 1, 8 %}{% if older.size > 0 %}
@@ -23,6 +23,11 @@ description: "AI 논문과 연구자의 공개 발언을 읽고, 실무에서 �
   <div class="section-head"><div><p class="eyebrow">GAME INTELLIGENCE</p><h2 id="game-heading">게임 동향</h2></div><a href="{{ '/games/' | relative_url }}">게임 정보 모두 보기 ↗</a></div>
   <div class="game-intro"><div class="game-mark" aria-hidden="true">✧</div><div><strong>WoW Classic Forever</strong><p>공식 자료와 해외 커뮤니티의 공개 정보를 교차 확인한 가이드, 시스템 분석 및 최신 동향.</p></div></div>
   {% assign games = site.posts | where: "section", "game" %}{% if games.size > 0 %}<div class="card-grid">{% for post in games limit:3 %}<article class="card"><a href="{{ post.url | relative_url }}">{% if post.image %}<img class="card-image" src="{{ post.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async">{% endif %}<p class="eyebrow"><span class="pill">{{ post.game | default: "게임 동향" | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time></p><h3>{{ post.title }}</h3><p>{{ post.description }}</p><span class="read-link">읽기 →</span></a></article>{% endfor %}</div>{% else %}<p class="notice">검증된 첫 번째 게임 정보 칼럼을 준비하고 있습니다.</p>{% endif %}
+</section>
+<section class="life-section" aria-labelledby="life-heading">
+  <div class="section-head"><div><p class="eyebrow">EVERYDAY INTELLIGENCE</p><h2 id="life-heading">일상·생활</h2></div><a href="{{ '/life/' | relative_url }}">생활 정보 모두 보기 ↗</a></div>
+  <div class="life-intro"><div class="life-mark" aria-hidden="true">↗</div><div><strong>생활 속 선택을 더 똑똑하게</strong><p>생활비 절약 · 가전·IT · 집안일·살림 · 여행·여가 · 생활 속 AI</p></div></div>
+  {% assign life_posts = site.posts | where: "section", "life" %}{% if life_posts.size > 0 %}<div class="card-grid">{% for post in life_posts limit:3 %}<article class="card"><a href="{{ post.url | relative_url }}">{% if post.image %}<img class="card-image" src="{{ post.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async">{% endif %}<p class="eyebrow"><span class="pill">{{ post.life_topic | default: "일상·생활" | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time></p><h3>{{ post.title }}</h3><p>{{ post.description }}</p><span class="read-link">읽기 →</span></a></article>{% endfor %}</div>{% else %}<p class="notice">첫 생활 가이드를 준비 중입니다.</p>{% endif %}
 </section>
 <section class="project-callout" aria-labelledby="project-heading"><div><p class="eyebrow">PLAY OUR PROJECT</p><h2 id="project-heading">게임기획자 인생살기</h2><p>크런치 앤 글로리 · Crunch &amp; Glory. 게임 기획자의 커리어를 선택하고 경험하는 시뮬레이션.</p></div><a class="button primary" href="https://zerotogoty.com" target="_blank" rel="noopener noreferrer">게임 바로가기 ↗</a></section>
 <section class="editorial-strip"><div><p class="eyebrow">OUR METHOD</p><h2>좋은 질문이<br> 좋은 결론보다 먼저.</h2></div><div class="principles"><p><b>01</b> 원문 출처를 남깁니다.</p><p><b>02</b> 근거와 의견을 구분합니다.</p><p><b>03</b> 실무에서 검증할 방법을 제시합니다.</p></div></section>
