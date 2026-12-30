@@ -1,0 +1,52 @@
+en:
+  name: English
+  site_name: AI Research Journal
+  og_locale: en_US
+  skip: Skip to content
+  home: English edition
+  about: Editorial standards
+  privacy: Privacy & advertising
+  korean: Korean original
+  editorial: Independent, evidence-led writing about AI research, games and everyday decisions.
+  aided: AI-assisted editorial writing. Constructed discussions are not real interviews.
+  title: Read AI. Rethink the everyday.
+  intro: Research, gaming guides and practical decisions explained through evidence and original examples.
+  available: Published translations
+  coverage: Only articles with complete translations are listed here. More translations will follow. For all articles, see the Korean edition or use your browser's own translation feature.
+  read: Read article
+  sources: Sources and further reading
+  cite: Cite this article
+  back: All translated articles
+  translation: English translation of the Korean editorial article; regional examples retain their original context.
+  author: AI Research Journal editorial desk
+  labels:
+    ai: AI research
+    game: Games
+    life: Everyday life
+    newsletter: Newsletter
+ja:
+  name: 日本語
+  site_name: AI研究ノート
+  og_locale: ja_JP
+  skip: 本文へ移動
+  home: 日本語版
+  about: 編集方針
+  privacy: プライバシー・広告
+  korean: 韓国語原文
+  editorial: AI研究・ゲーム・暮らしの選択を根拠から考える独立編集ノート。
+  aided: AIの支援を受けて編集しています。構成した対話は実際のインタビューではありません。
+  title: AIを読み、日常を考え直す。
+  intro: 研究の発見、ゲームの攻略、暮らしの選択を根拠と独自の例で解説します。
+  available: 公開済みの翻訳記事
+  coverage: 全文翻訳済みの記事だけを掲載しています。翻訳は順次追加します。全記事は韓国語版を参照するか、ブラウザーの翻訳機能をご利用ください。
+  read: 記事を読む
+  sources: 出典・関連資料
+  cite: 記事の引用
+  back: 翻訳記事一覧
+  translation: 韓国語版の翻訳です。地域固有の例は原文の条件を維持しています。
+  author: AI研究ノート編集部
+  labels:
+    ai: AI研究
+    game: ゲーム
+    life: 暮らし
+    newsletter: ニュースレター

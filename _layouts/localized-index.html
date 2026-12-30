@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% assign l = site.data.locales[page.lang] %}
+<section class="standard-page">
+<p class="eyebrow">INDEPENDENT AI JOURNAL · {{ l.name | escape }}</p><h1>{{ l.title | escape }}</h1><p class="article-deck">{{ l.intro | escape }}</p>
+<p class="notice">{{ l.coverage | escape }} <a lang="ko" href="{{ '/' | relative_url }}">한국어 ↗</a></p>
+<h2>{{ l.available | escape }}</h2>
+{% assign articles = site.pages | where: "lang", page.lang | where: "layout", "localized-post" | sort: "date" | reverse %}
+{% for item in articles %}<article class="archive-row"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y.%m.%d" }}</time><div><p class="eyebrow">{{ l.labels[item.section] | escape }}</p><h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2><p>{{ item.description | escape }}</p></div><a class="read-link" href="{{ item.url | relative_url }}">{{ l.read }} →</a></article>{% endfor %}
+</section>
