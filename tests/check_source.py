@@ -1,0 +1,62 @@
+import pathlib, re, unittest, yaml
+from urllib.parse import urlsplit
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+def front(path):
+    data = path.read_text()
+    assert data.startswith("---\n")
+    return yaml.safe_load(data.split("---", 2)[1]), data.split("---", 2)[2]
+class Check(unittest.TestCase):
+    def test_config(self):
+        cfg = yaml.safe_load((ROOT/'_config.yml').read_text())
+        self.assertTrue(cfg['url'].startswith('https://'))
+        self.assertIn('jekyll-feed', cfg['plugins'])
+        self.assertIn('jekyll-sitemap', cfg['plugins'])
+        self.assertEqual(cfg['baseurl'], '/ai-research-journal')
+        self.assertEqual(cfg['timezone'],'Asia/Seoul')
+    def test_posts(self):
+        posts=list((ROOT/'_posts').glob('*.md'))
+        self.assertGreaterEqual(len(posts), 1)
+        for p in posts:
+            meta, body = front(p)
+            self.assertRegex(p.name,r'^\d{4}-\d\d-\d\d-[a-z0-9]+(?:-[a-z0-9]+)*\.md$')
+            for k in ('title','description','date','category','tags','sources'):
+                self.assertIn(k,meta)
+            self.assertEqual(str(meta['date'])[:10],p.name[:10])
+            self.assertGreater(len(body),500)
+            self.assertGreaterEqual(len(meta['sources']),2)
+            for src in meta['sources']:
+                self.assertEqual(urlsplit(src['url']).scheme,'https')
+                self.assertTrue(src['title'] and src['note'])
+            if meta.get('section') == 'game':
+                self.assertTrue(meta.get('game'))
+                self.assertIn('수익을 보장하지 않습니다',body)
+            else:
+                self.assertIn('실제 대화가 아닙니다',body)
+    def test_routes_assets(self):
+        for name in ('about','privacy','archive','games'):
+            paths=[ROOT/f'{name}.md',ROOT/f'{name}.html']
+            p=next(p for p in paths if p.exists())
+            self.assertEqual(front(p)[0]['permalink'],f'/{name}/')
+        for name in ('favicon.svg','css/main.css'):
+            self.assertTrue((ROOT/f'assets/{name}').is_file())
+        cfg = yaml.safe_load((ROOT/'_config.yml').read_text())
+        self.assertIn('sitemap.xml',(ROOT/'robots.txt').read_text())
+        self.assertIn('feed.xml',(ROOT/'_layouts/default.html').read_text())
+    def test_ads_off(self):
+        ad=yaml.safe_load((ROOT/'_data/monetization.yml').read_text())
+        self.assertFalse(ad['adsense']['enabled'])
+        self.assertFalse(ad['coupang']['enabled'])
+        self.assertEqual(ad['coupang']['program'], 'partners_cash_affiliate')
+        self.assertFalse(ad['coupang']['products'])
+        self.assertFalse(ad['personal_rewards']['enabled'])
+        self.assertEqual(ad['personal_rewards']['program'], 'personal_coupang_cash_rewards')
+        self.assertFalse(ad['personal_rewards']['products'])
+        self.assertNotIn('link.coupang.com', (ROOT/'_data/monetization.yml').read_text())
+        self.assertNotIn('personal_rewards', (ROOT/'_includes/affiliate.html').read_text())
+        self.assertNotIn('adsbygoogle.js',(ROOT/'_layouts/default.html').read_text())
+        self.assertIn('제휴 광고',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('rel="sponsored noopener noreferrer"',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('affiliate.enabled == true',(ROOT/'_includes/affiliate.html').read_text())
+        self.assertIn('일정액의 수수료를 제공받습니다',(ROOT/'_includes/affiliate.html').read_text())
+if __name__=='__main__':
+    unittest.main(verbosity=2)

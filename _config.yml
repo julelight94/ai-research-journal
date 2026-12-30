@@ -1,0 +1,27 @@
+title: "AI 연구 노트"
+description: "논문, 공개 연구 발언, 실무의 접점을 연결하는 독립 AI 칼럼"
+url: "https://julelight94.github.io"
+baseurl: "/ai-research-journal"
+lang: ko-KR
+timezone: Asia/Seoul
+permalink: /columns/:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: feed.xml
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      author: "AI 연구 노트 편집부"
+      category: "연구 해설"
+      section: ai
+exclude:
+  - README.md
+  - tests
+  - Gemfile
+  - Gemfile.lock

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="article">
+  <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">홈</a><span> / </span>{% if page.section == 'game' %}<a href="{{ '/games/' | relative_url }}">게임 동향</a>{% else %}<a href="{{ '/archive/' | relative_url }}">칼럼</a>{% endif %}<span> / </span>{{ page.category | default: "연구 해설" }}</div>
+  <header class="article-head">
+    <p class="eyebrow"><span class="pill">{{ page.category | default: "연구 해설" }}</span>{% if page.game %}<span class="pill">{{ page.game | escape }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
+    <h1>{{ page.title }}</h1>
+    <p class="article-deck">{{ page.description }}</p>
+    <p class="byline">{{ page.author }} · AI-assisted editorial</p>
+    {% if page.tags %}<ul class="tags" aria-label="태그">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+  <div class="article-body">{{ content }}</div>
+  {% if page.sources and page.sources.size > 0 %}
+  <section class="sources" aria-labelledby="source-heading"><h2 id="source-heading">근거 및 더 읽을 자료</h2><ol>{% for source in page.sources %}<li><a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>{% endfor %}</ol></section>
+  {% endif %}
+  {% include affiliate.html %}
+  <div class="article-end"><a href="{{ '/archive/' | relative_url }}">← 모든 칼럼 보기</a></div>
+</article>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Article",
+  "headline":{{ page.title | jsonify }},
+  "description":{{ page.description | jsonify }},
+  "datePublished":{{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "author":{"@type":"Organization","name":{{ page.author | jsonify }}},
+  "publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},
+  "mainEntityOfPage":{{ page.url | absolute_url | jsonify }}
+}
+</script>

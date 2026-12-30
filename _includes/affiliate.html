@@ -1,0 +1,10 @@
+{% assign affiliate = site.data.monetization.coupang %}
+{% if affiliate.enabled == true and affiliate.products and affiliate.products.size > 0 %}
+<aside class="sponsor" aria-label="제휴 광고">
+  <h2>제휴 광고 · 상품 안내</h2>
+  <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  {% for product in affiliate.products %}{% assign prefix = product.url | slice: 0, 8 %}{% if prefix == 'https://' %}
+  <div class="product"><div><strong>{{ product.name | escape }}</strong><p>{{ product.description | escape }}</p></div><a class="button" href="{{ product.url | escape }}" rel="sponsored noopener noreferrer" target="_blank">상품 보기 ↗</a></div>
+  {% endif %}{% endfor %}
+</aside>
+{% endif %}

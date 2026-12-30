@@ -1,0 +1,15 @@
+---
+layout: default
+title: 게임 동향
+permalink: /games/
+description: "WoW Classic Forever 등 화제의 게임 최신 정보, 공개 자료 기반 가이드와 분석."
+---
+<section class="standard-page archive">
+  <p class="eyebrow">GAME INTELLIGENCE</p>
+  <h1>게임 동향</h1>
+  <p class="article-deck">공식 업데이트와 해외 커뮤니티의 공개 정보를 확인하고, 게임을 더 깊게 이해할 수 있는 가이드와 분석을 제공합니다.</p>
+  <div class="game-intro"><div class="game-mark" aria-hidden="true">✧</div><div><strong>WoW Classic Forever</strong><p>초기 집중 게임. 새로운 화제작은 실제 관심도와 검증된 업데이트를 근거로 추가합니다.</p></div></div>
+  {% assign games = site.posts | where: "section", "game" %}
+  {% if games.size == 0 %}<p class="notice">아직 게시된 게임 글이 없습니다. 출처 확인이 끝난 가이드부터 발행할 예정입니다.</p>{% endif %}
+  {% for post in games %}<article class="archive-row"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time><div><p class="eyebrow">{{ post.game | default: "게임 동향" | escape }} · {{ post.category }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></div><a class="read-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }} 읽기">읽기 →</a></article>{% endfor %}
+</section>

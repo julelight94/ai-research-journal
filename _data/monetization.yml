@@ -1,0 +1,19 @@
+# Never commit credentials, personal referral links, or private tracking API keys.
+# Keep disabled on GitHub Pages. Activate after host rules and verified
+# publisher IDs/approved site and privacy requirements are satisfied.
+adsense:
+  enabled: false
+  client: "ca-pub-1768874845258649"
+  slot: ""
+coupang:
+  enabled: false
+  program: "partners_cash_affiliate"
+  products: []
+  # Add only verified account-generated Coupang Partners advertising links
+  # after site registration/eligibility is confirmed. Do not click them for testing.
+personal_rewards:
+  enabled: false
+  program: "personal_coupang_cash_rewards"
+  # Personal reward referrals are NOT Coupang Partners affiliate advertising.
+  # Keep the private link out of public source; this config is intentionally unused by templates.
+  products: []
