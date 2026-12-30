@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-<article class="article">
+<article class="article" id="article">
   <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">홈</a><span> / </span>{% if page.section == 'game' %}<a href="{{ '/games/' | relative_url }}">게임 동향</a>{% elsif page.section == 'life' %}<a href="{{ '/life/' | relative_url }}">일상·생활</a>{% elsif page.section == 'newsletter' %}<a href="{{ '/newsletter/' | relative_url }}">뉴스레터</a>{% else %}<a href="{{ '/archive/' | relative_url }}">칼럼</a>{% endif %}<span> / </span>{{ page.category | default: "연구 해설" }}</div>
   <header class="article-head">
     <p class="eyebrow"><span class="pill">{{ page.category | default: "연구 해설" }}</span>{% if page.game %}<span class="pill">{{ page.game | escape }}</span>{% endif %}{% if page.life_topic and page.life_topic != page.category %}<span class="pill">{{ page.life_topic | escape }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title | escape }}</h1>
     {% include affiliate.html %}
-    <p class="article-deck">{{ page.description }}</p>
-    <p class="byline">{{ page.author }} · AI-assisted editorial</p>
+    <p class="article-deck">{{ page.description | escape }}</p>
+    <p class="byline"><a href="{{ '/about/' | relative_url }}">{{ page.author | default: "AI 연구 노트 편집부" | escape }}</a> · AI 보조 편집{% if page.last_modified_at %} · 수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y.%m.%d %H:%M" }} KST</time>{% endif %}</p>
     {% if page.tags %}<ul class="tags" aria-label="태그">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
   </header>
   {% if page.image and page.image_alt %}<figure class="article-figure"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1200" height="675" decoding="async">{% if page.image_caption %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
@@ -16,17 +16,28 @@ layout: default
   {% if page.sources and page.sources.size > 0 %}
   <section class="sources" aria-labelledby="source-heading"><h2 id="source-heading">근거 및 더 읽을 자료</h2><ol>{% for source in page.sources %}<li><a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>{% endfor %}</ol></section>
   {% endif %}
+  <section class="sources" aria-labelledby="cite-heading"><h2 id="cite-heading">글을 인용할 때</h2><p>{{ page.author | default: "AI 연구 노트 편집부" | escape }}. ({{ page.date | date: "%Y-%m-%d" }}). <cite>{{ page.title | escape }}</cite>. <a href="{{ page.url | absolute_url }}">정규 URL</a>. {% if page.last_modified_at %}수정일 {{ page.last_modified_at | date: "%Y-%m-%d" }}. {% endif %}수치와 결론은 본문에 명시된 자료·조건을 함께 확인해 주세요.</p></section>
+  {% assign related_count = 0 %}{% capture related_items %}{% for candidate in site.posts %}{% if candidate.url != page.url and candidate.section == page.section %}{% assign overlap = false %}{% for tag in page.tags %}{% if candidate.tags contains tag %}{% assign overlap = true %}{% break %}{% endif %}{% endfor %}{% if overlap %}<li><a href="{{ candidate.url | relative_url }}">{{ candidate.title | escape }}</a></li>{% assign related_count = related_count | plus: 1 %}{% if related_count >= 3 %}{% break %}{% endif %}{% endif %}{% endif %}{% endfor %}{% endcapture %}{% if related_count > 0 %}<section class="sources" aria-labelledby="related-heading"><h2 id="related-heading">관련 칼럼</h2><ul>{{ related_items }}</ul></section>{% endif %}
   <div class="article-end"><a href="{{ '/archive/' | relative_url }}">← 모든 칼럼 보기</a></div>
 </article>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org","@type":"Article",
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "@id":{{ page.url | absolute_url | append: "#article" | jsonify }},
+  "mainEntityOfPage":{"@type":"WebPage","@id":{{ page.url | absolute_url | jsonify }}},
+  "url":{{ page.url | absolute_url | jsonify }},
   "headline":{{ page.title | jsonify }},
   "description":{{ page.description | jsonify }},
+  "inLanguage":{{ site.lang | default: "ko-KR" | jsonify }},
   "datePublished":{{ page.date | date_to_xmlschema | jsonify }},
   "dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-  "author":{"@type":"Organization","name":{{ page.author | jsonify }}},
-  "publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},
-  "mainEntityOfPage":{{ page.url | absolute_url | jsonify }}
+  "author":{"@type":"Organization","name":{{ page.author | default: "AI 연구 노트 편집부" | jsonify }},"url":{{ '/about/' | absolute_url | jsonify }}},
+  "publisher":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}},
+  "isPartOf":{"@type":"Blog","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}},
+  "articleSection":{{ page.category | default: "연구 해설" | jsonify }},
+  "keywords":{{ page.tags | default: empty | jsonify }}{% if page.image %},
+  "image":{{ page.image | absolute_url | jsonify }}{% endif %}{% if page.sources and page.sources.size > 0 %},
+  "citation":[{% for source in page.sources %}{{ source.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
 }
 </script>
