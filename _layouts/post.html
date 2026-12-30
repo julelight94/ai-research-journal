@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="article">
-  <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">홈</a><span> / </span>{% if page.section == 'game' %}<a href="{{ '/games/' | relative_url }}">게임 동향</a>{% elsif page.section == 'life' %}<a href="{{ '/life/' | relative_url }}">일상·생활</a>{% else %}<a href="{{ '/archive/' | relative_url }}">칼럼</a>{% endif %}<span> / </span>{{ page.category | default: "연구 해설" }}</div>
+  <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">홈</a><span> / </span>{% if page.section == 'game' %}<a href="{{ '/games/' | relative_url }}">게임 동향</a>{% elsif page.section == 'life' %}<a href="{{ '/life/' | relative_url }}">일상·생활</a>{% elsif page.section == 'newsletter' %}<a href="{{ '/newsletter/' | relative_url }}">뉴스레터</a>{% else %}<a href="{{ '/archive/' | relative_url }}">칼럼</a>{% endif %}<span> / </span>{{ page.category | default: "연구 해설" }}</div>
   <header class="article-head">
     <p class="eyebrow"><span class="pill">{{ page.category | default: "연구 해설" }}</span>{% if page.game %}<span class="pill">{{ page.game | escape }}</span>{% endif %}{% if page.life_topic and page.life_topic != page.category %}<span class="pill">{{ page.life_topic | escape }}</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
     <h1>{{ page.title }}</h1>

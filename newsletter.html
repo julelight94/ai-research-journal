@@ -1,0 +1,17 @@
+---
+layout: default
+title: 뉴스레터
+permalink: /newsletter/
+description: "AI 연구 노트의 공개 뉴스레터. AI, 게임 동향, 일상·생활에서 읽을 만한 핵심과 실천할 질문을 정리합니다."
+---
+<section class="standard-page newsletter-page">
+  <p class="eyebrow">THE EDITOR'S LETTER</p>
+  <h1>뉴스레터</h1>
+  <p class="article-deck">AI 연구 · 게임 동향 · 일상생활에서 알면 좋은 사실과 질문을 골라 편지처럼 정리합니다. 모든 편지는 공개 페이지와 RSS로 무료로 읽을 수 있습니다.</p>
+  <section class="newsletter-subscribe" aria-labelledby="newsletter-subscribe-title"><div><p class="eyebrow">FREE RSS / ATOM</p><h2 id="newsletter-subscribe-title">RSS로 새 편지 받아보기</h2><p>RSS 리더에 전용 피드 주소를 추가하면 새 글이 게시될 때 확인할 수 있습니다. 이메일 가입이나 개인정보 제출은 필요하지 않습니다.</p><code>{{ '/newsletter-feed.xml' | absolute_url }}</code></div><a class="button primary" href="{{ '/newsletter-feed.xml' | relative_url }}" type="application/atom+xml">뉴스레터 RSS ↗</a></section>
+  {% assign letters = site.posts | where: "section", "newsletter" %}
+  <div class="section-head"><div><p class="eyebrow">LATEST LETTERS</p><h2>지난 편지</h2></div><span>{{ letters.size }}편</span></div>
+  {% if letters.size == 0 %}<p class="notice">첫 뉴스레터를 준비하고 있습니다.</p>{% endif %}
+  {% for letter in letters %}<article class="archive-row newsletter-row"><time datetime="{{ letter.date | date_to_xmlschema }}">{{ letter.date | date:"%Y.%m.%d" }}</time><div class="life-row-main">{% if letter.image %}<img class="life-thumb" src="{{ letter.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async">{% endif %}<div><p class="eyebrow">뉴스레터</p><h2><a href="{{ letter.url | relative_url }}">{{ letter.title }}</a></h2><p>{{ letter.description }}</p></div></div><a class="read-link" href="{{ letter.url | relative_url }}" aria-label="{{ letter.title | escape }} 읽기">읽기 →</a></article>{% endfor %}
+  <p class="newsletter-footnote">전체 칼럼을 원한다면 <a href="{{ '/feed.xml' | relative_url }}">전체 RSS</a>를 이용하세요.</p>
+</section>

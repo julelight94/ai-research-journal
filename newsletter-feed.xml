@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /newsletter-feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% assign letters = site.posts | where: "section", "newsletter" %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
+  <title>{{ site.title | escape }} 뉴스레터</title>
+  <subtitle>AI 연구, 게임, 일상생활의 독립 큐레이션</subtitle>
+  <id>{{ '/newsletter-feed.xml' | absolute_url | escape }}</id>
+  <link rel="self" href="{{ '/newsletter-feed.xml' | absolute_url | escape }}"/>
+  <link rel="alternate" href="{{ '/newsletter/' | absolute_url | escape }}"/>
+  <updated>{% if letters.first %}{{ letters.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author><name>{{ site.title | escape }} 편집부</name></author>
+  {% for letter in letters limit:30 %}
+  <entry>
+    <title>{{ letter.title | escape }}</title>
+    <id>{{ letter.url | absolute_url | escape }}</id>
+    <link rel="alternate" href="{{ letter.url | absolute_url | escape }}"/>
+    <published>{{ letter.date | date_to_xmlschema }}</published>
+    <updated>{{ letter.last_modified_at | default: letter.date | date_to_xmlschema }}</updated>
+    <summary type="text">{{ letter.description | strip_html | escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

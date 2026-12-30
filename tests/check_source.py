@@ -30,6 +30,9 @@ class Check(unittest.TestCase):
             if meta.get('affiliate'):
                 self.assertEqual(meta.get('affiliate_key'),'g304-registration-proof')
                 self.assertIn('직접 사용 후기가 아닙니다',body)
+            elif meta.get('section') == 'newsletter':
+                self.assertTrue(meta.get('image') and meta.get('image_alt') and meta.get('image_caption'))
+                self.assertIn('newsletter-feed.xml',body)
             elif meta.get('section') == 'life':
                 self.assertIn(meta.get('life_topic'),['생활비 절약','가전·IT','집안일·살림','여행·여가','생활 속 AI'])
                 self.assertTrue(meta.get('image') and meta.get('image_alt') and meta.get('image_caption'))
@@ -39,7 +42,7 @@ class Check(unittest.TestCase):
             else:
                 self.assertIn('실제 대화가 아닙니다',body)
     def test_routes_assets(self):
-        for name in ('about','privacy','archive','games','life'):
+        for name in ('about','privacy','archive','games','life','newsletter'):
             paths=[ROOT/f'{name}.md',ROOT/f'{name}.html']
             p=next(p for p in paths if p.exists())
             self.assertEqual(front(p)[0]['permalink'],f'/{name}/')
@@ -50,6 +53,8 @@ class Check(unittest.TestCase):
         self.assertIn('feed.xml',(ROOT/'_layouts/default.html').read_text())
         self.assertIn("'/life/' | relative_url",(ROOT/'_layouts/default.html').read_text())
         self.assertIn('where: "section", "life"',(ROOT/'life.html').read_text())
+        self.assertIn("'/newsletter/' | relative_url",(ROOT/'_layouts/default.html').read_text())
+        self.assertIn('where: "section", "newsletter"',(ROOT/'newsletter-feed.xml').read_text())
     def test_ads_off(self):
         ad=yaml.safe_load((ROOT/'_data/monetization.yml').read_text())
         self.assertFalse(ad['adsense']['enabled'])
