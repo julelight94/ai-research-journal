@@ -30,7 +30,7 @@ description: "AI 연구, 게임 동향, 생활비 절약과 일상·생활의 �
   {% assign life_posts = site.posts | where: "section", "life" %}{% if life_posts.size > 0 %}<div class="card-grid">{% for post in life_posts limit:3 %}<article class="card"><a href="{{ post.url | relative_url }}">{% if post.image %}<img class="card-image" src="{{ post.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async">{% endif %}<p class="eyebrow"><span class="pill">{{ post.life_topic | default: "일상·생활" | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:"%Y.%m.%d" }}</time></p><h3>{{ post.title }}</h3><p>{{ post.description }}</p><span class="read-link">읽기 →</span></a></article>{% endfor %}</div>{% else %}<p class="notice">첫 생활 가이드를 준비 중입니다.</p>{% endif %}
 </section>
 <section class="newsletter-callout" aria-labelledby="newsletter-heading">
-  <div><p class="eyebrow">OUR NEWSLETTER</p><h2 id="newsletter-heading">오늘의 읽을거리</h2><p>AI·게임·일상생활에서 꼭 읽을 글을 골라 전합니다. 공개 RSS로 새 편지를 확인하세요.</p>
+  <div><p class="eyebrow">OUR NEWSLETTER</p><h2 id="newsletter-heading">오늘의 읽을거리</h2><p>AI 연구·산업·실무 활용에서 꼭 읽을 글을 골라 전합니다. 공개 RSS로 새 편지를 확인하세요.</p>
   {% assign newsletters = site.posts | where: "section", "newsletter" %}{% assign latest_news = newsletters.first %}{% if latest_news %}<p><a class="read-link" href="{{ latest_news.url | relative_url }}">{{ latest_news.title | escape }} →</a></p>{% endif %}</div>
   <a class="button primary" href="{{ '/newsletter/' | relative_url }}">뉴스레터 보기 ↗</a>
 </section>
