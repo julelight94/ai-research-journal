@@ -1,7 +1,7 @@
 ---
 title: "Thirty seconds before a QR payment: three checks for parking, menus and deliveries"
 description: "A QR code is not proof of an official site. Check its origin, preview the address and use an independent route before paying or signing in."
-date: "2026-12-31 17:35:00 +0900"
+date: 2026-12-31 17:35:00 +0900
 permalink: "/en/columns/2026/12/31/qr-payment-three-checks/"
 category: "Everyday digital safety"
 section: "life"

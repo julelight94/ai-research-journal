@@ -1,7 +1,7 @@
 ---
 title: "QRコード決済前の30秒：駐車場・飲食店・配送で確認したい3点"
 description: "QRコードは公式サイトの証明ではありません。支払いやログイン前に出所、アドレス、独立した確認経路を区別します。"
-date: "2026-12-31 17:35:00 +0900"
+date: 2026-12-31 17:35:00 +0900
 permalink: "/ja/columns/2026/12/31/qr-payment-three-checks/"
 category: "日常のデジタル安全"
 section: "life"

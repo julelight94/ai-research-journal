@@ -1,7 +1,7 @@
 ---
 title: "Trente secondes avant un paiement par QR : trois vérifications au parking, au restaurant et lors d'une livraison"
 description: "Un QR code ne prouve pas qu'un site est officiel. Vérifiez sa provenance, apercevez l'adresse et confirmez par une voie indépendante avant de payer ou de vous connecter."
-date: "2026-12-31 17:35:00 +0900"
+date: 2026-12-31 17:35:00 +0900
 permalink: "/fr/columns/2026/12/31/qr-payment-three-checks/"
 category: "Sécurité numérique au quotidien"
 section: "life"

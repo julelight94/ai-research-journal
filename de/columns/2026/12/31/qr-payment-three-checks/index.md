@@ -1,7 +1,7 @@
 ---
 title: "30 Sekunden vor einer QR-Zahlung: drei Prüfungen bei Parken, Speisekarten und Lieferungen"
 description: "Ein QR-Code belegt keine offizielle Website. Vor Zahlung oder Anmeldung Herkunft, Adressvorschau und unabhängigen Bestätigungsweg prüfen."
-date: "2026-12-31 17:35:00 +0900"
+date: 2026-12-31 17:35:00 +0900
 permalink: "/de/columns/2026/12/31/qr-payment-three-checks/"
 category: "Digitale Sicherheit im Alltag"
 section: "life"

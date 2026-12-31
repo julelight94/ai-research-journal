@@ -1,7 +1,7 @@
 ---
 title: "QR코드 결제 전 30초: 주차장·식당·택배에서 확인할 세 가지"
 description: "QR을 스캔했다고 믿을 수 있는 사이트가 되는 것은 아니다. 결제나 로그인 전 출처, 주소, 독립 확인 경로를 구분하는 연습."
-date: "2026-12-31 17:35:00 +0900"
+date: 2026-12-31 17:35:00 +0900
 permalink: "/columns/2026/12/31/qr-payment-three-checks/"
 category: "생활 디지털 안전"
 section: "life"
